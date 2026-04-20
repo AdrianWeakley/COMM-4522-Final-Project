@@ -1,0 +1,320 @@
+{
+  "project": {
+    "title": "Airbnb Pricing Analysis",
+    "dataset_name": "NYC Airbnb Open Data (AB_NYC_2019)",
+    "data_modality": "Structured tabular listing data only; no images, listing text, or review text are used in the model."
+  },
+  "raw_dataset": {
+    "rows": 48895,
+    "columns": 16,
+    "features": [
+      "id",
+      "name",
+      "host_id",
+      "host_name",
+      "neighbourhood_group",
+      "neighbourhood",
+      "latitude",
+      "longitude",
+      "room_type",
+      "price",
+      "minimum_nights",
+      "number_of_reviews",
+      "last_review",
+      "reviews_per_month",
+      "calculated_host_listings_count",
+      "availability_365"
+    ],
+    "price_quantiles": {
+      "0.0": 0.0,
+      "0.25": 69.0,
+      "0.5": 106.0,
+      "0.75": 175.0,
+      "0.9": 269.0,
+      "0.95": 355.0,
+      "0.99": 799.0
+    }
+  },
+  "clean_dataset": {
+    "rows": 47924,
+    "columns": 16,
+    "price_cap": 1000,
+    "minimum_nights_cap": 30,
+    "removed_total": 971,
+    "removed_zero_or_negative_price": 11,
+    "removed_price_above_cap": 239,
+    "removed_minimum_nights_above_cap": 747
+  },
+  "missing_values": [
+    {
+      "feature": "last_review",
+      "missing_count": 10052,
+      "missing_pct": 20.56
+    },
+    {
+      "feature": "reviews_per_month",
+      "missing_count": 10052,
+      "missing_pct": 20.56
+    },
+    {
+      "feature": "host_name",
+      "missing_count": 21,
+      "missing_pct": 0.04
+    },
+    {
+      "feature": "name",
+      "missing_count": 16,
+      "missing_pct": 0.03
+    },
+    {
+      "feature": "id",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "host_id",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "neighbourhood_group",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "neighbourhood",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "latitude",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "longitude",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "room_type",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "price",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "minimum_nights",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "number_of_reviews",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "calculated_host_listings_count",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "availability_365",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  ],
+  "summary_stats": [
+    {
+      "feature": "price",
+      "count": 47924.0,
+      "mean": 141.31,
+      "std": 116.87,
+      "min": 10.0,
+      "25%": 69.0,
+      "50%": 105.0,
+      "75%": 175.0,
+      "max": 1000.0
+    },
+    {
+      "feature": "minimum_nights",
+      "count": 47924.0,
+      "mean": 5.58,
+      "std": 8.2,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 5.0,
+      "max": 30.0
+    },
+    {
+      "feature": "number_of_reviews",
+      "count": 47924.0,
+      "mean": 23.54,
+      "std": 44.79,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 5.0,
+      "75%": 24.0,
+      "max": 629.0
+    },
+    {
+      "feature": "reviews_per_month",
+      "count": 47924.0,
+      "mean": 1.11,
+      "std": 1.61,
+      "min": 0.0,
+      "25%": 0.04,
+      "50%": 0.39,
+      "75%": 1.62,
+      "max": 58.5
+    },
+    {
+      "feature": "calculated_host_listings_count",
+      "count": 47924.0,
+      "mean": 7.17,
+      "std": 33.13,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 327.0
+    },
+    {
+      "feature": "availability_365",
+      "count": 47924.0,
+      "mean": 111.43,
+      "std": 131.07,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 43.0,
+      "75%": 223.0,
+      "max": 365.0
+    }
+  ],
+  "borough_summary": [
+    {
+      "neighbourhood_group": "Manhattan",
+      "listings": 21081,
+      "median_price": 149.0,
+      "mean_price": 179.17
+    },
+    {
+      "neighbourhood_group": "Brooklyn",
+      "listings": 19796,
+      "median_price": 90.0,
+      "mean_price": 117.87
+    },
+    {
+      "neighbourhood_group": "Queens",
+      "listings": 5604,
+      "median_price": 75.0,
+      "mean_price": 95.2
+    },
+    {
+      "neighbourhood_group": "Staten Island",
+      "listings": 367,
+      "median_price": 75.0,
+      "mean_price": 98.95
+    },
+    {
+      "neighbourhood_group": "Bronx",
+      "listings": 1076,
+      "median_price": 65.0,
+      "mean_price": 85.56
+    }
+  ],
+  "room_type_summary": [
+    {
+      "room_type": "Entire home/apt",
+      "listings": 24726,
+      "median_price": 160.0,
+      "mean_price": 195.1
+    },
+    {
+      "room_type": "Private room",
+      "listings": 22059,
+      "median_price": 70.0,
+      "mean_price": 84.82
+    },
+    {
+      "room_type": "Shared room",
+      "listings": 1139,
+      "median_price": 45.0,
+      "mean_price": 67.94
+    }
+  ],
+  "model_performance": [
+    {
+      "model": "HistGradientBoosting",
+      "mae_usd": 44.93,
+      "rmse_usd": 87.89,
+      "r2_log_price": 0.64
+    },
+    {
+      "model": "Random Forest",
+      "mae_usd": 44.88,
+      "rmse_usd": 87.3,
+      "r2_log_price": 0.64
+    },
+    {
+      "model": "Ridge Regression",
+      "mae_usd": 50.6,
+      "rmse_usd": 96.52,
+      "r2_log_price": 0.54
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "room_type",
+      "importance": 0.6903
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.2191
+    },
+    {
+      "feature": "latitude",
+      "importance": 0.1284
+    },
+    {
+      "feature": "availability_365",
+      "importance": 0.1053
+    },
+    {
+      "feature": "minimum_nights",
+      "importance": 0.072
+    },
+    {
+      "feature": "neighbourhood_group",
+      "importance": 0.0523
+    },
+    {
+      "feature": "calculated_host_listings_count",
+      "importance": 0.0312
+    },
+    {
+      "feature": "reviews_per_month",
+      "importance": 0.0182
+    },
+    {
+      "feature": "number_of_reviews",
+      "importance": 0.0173
+    }
+  ],
+  "best_model": {
+    "name": "HistGradientBoosting",
+    "mae_usd": 44.93,
+    "rmse_usd": 87.89,
+    "r2_log_price": 0.642
+  },
+  "key_takeaways": [
+    "Room type is the single strongest predictor of nightly price.",
+    "Latitude and longitude add substantial value, showing that micro-location matters beyond borough labels.",
+    "Availability and minimum-night requirements affect price, but review counts are weaker predictors than listing format and location.",
+    "A tree-based model reduces mean absolute error to roughly $45 per night on the cleaned dataset."
+  ]
+}
